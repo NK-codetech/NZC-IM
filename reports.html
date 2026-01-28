@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="description" content="NZC IM helps businesses measure, reduce, and offset their carbon footprint with real data and verified climate projects.">
+  <script>
+    // LANGUAGE TRANSLATIONS FOR REPORTS
+    const translations = {
+      en: {
+        nav: {
+          home: "Home",
+          dashboard: "Dashboard", 
+          reports: "Reports",
+          analytics: "Analytics",
+          settings: "Settings",
+          signOut: "Sign Out"
+        },
+        header: {
+          title: "Advanced Reports",
+          subtitle: "Comprehensive carbon analytics and insights"
+        },
+        period: {
+          last7Days: "Last 7 Days",
+          last30Days: "Last 30 Days", 
+          last90Days: "Last 90 Days",
+          lastYear: "Last Year",
+          customRange: "Custom Range"
+        },
+        generate: {
+          button: "Generate Report",
+          generating: "Generating..."
+        },
+        metrics: {
+          totalEmissions: "Total Emissions",
+          emissionsChange: "from last period",
+          industryBenchmark: "Industry Benchmark",
+          benchmarkPercentile: "Top 25%",
+          reductionPotential: "Reduction Potential",
+          reductionSavings: "savings"
+        },
+        status: {
+          excellent: "EXCELLENT",
+          good: "GOOD", 
+          warning: "WARNING",
+          poor: "POOR"
+        },
+        charts: {
+          emissionsTrend: "Emissions Trend",
+          monthlyBreakdown: "Monthly Breakdown", 
+          categoryBreakdown: "Category Breakdown",
+          energy: "Energy",
+          transport: "Transport",
+          waste: "Waste",
+          other: "Other",
+          line: "Line",
+          bar: "Bar",
+          pie: "Pie",
+          complianceCheck: "Compliance Check",
+          up: "Up",
+          down: "Down"
+        },
+        export: {
+          title: "Export Report",
+          subtitle: "Download comprehensive reports in various formats",
+          pdf: "Export PDF",
+          excel: "Export Excel", 
+          csv: "Export CSV"
+        },
+        chartLabels: {
+          yourEmissions: "Your Emissions",
+          industryAverage: "Industry Average",
+          target: "Target",
+          excellent: "Excellent",
+          co2Emissions: "CO₂ Emissions (kg)"
+        },
+        tables: {
+          industryComparison: "Industry Comparison",
+          reductionOpportunities: "Reduction Opportunities",
+          monthlyComparison: "Monthly Comparison",
+          month: "Month",
+          emissions: "Emissions",
+          change: "Change",
+          status: "Status"
+        }
+      },
+      tr: {
+        nav: {
+          home: "Ana Sayfa",
+          dashboard: "Panel",
+          reports: "Raporlar", 
+          analytics: "Analitik",
+          settings: "Ayarlar",
+          signOut: "Çıkış Yap"
+        },
+        header: {
+          title: "Gelişmiş Raporlar",
+          subtitle: "Kapsamlı karbon analitikleri ve içgörüler"
+        },
+        period: {
+          last7Days: "Son 7 Gün",
+          last30Days: "Son 30 Gün",
+          last90Days: "Son 90 Gün", 
+          lastYear: "Son Yıl",
+          customRange: "Özel Aralık"
+        },
+        generate: {
+          button: "Rapor Oluştur",
+          generating: "Oluşturuluyor..."
+        },
+        metrics: {
+          totalEmissions: "Toplam Emisyonlar",
+          emissionsChange: "önceki dönemden",
+          industryBenchmark: "Sektör Standardı",
+          benchmarkPercentile: "İlk %25",
+          reductionPotential: "Azaltma Potansiyeli", 
+          reductionSavings: "tasarruf",
+          complianceStatus: "Uygunluk Durumu",
+          rulesMet: "0/0 kural karşılandı"
+        },
+        status: {
+          excellent: "MÜKEMMEL",
+          good: "İYİ",
+          warning: "UYARI", 
+          poor: "ZAYIF"
+        },
+        charts: {
+          emissionsTrend: "Emisyon Trendi",
+          monthlyBreakdown: "Aylık Döküm", 
+          categoryBreakdown: "Kategori Dökümü",
+          energy: "Enerji",
+          transport: "Ulaşım",
+          waste: "Atık",
+          other: "Diğer",
+          line: "Çizgi",
+          bar: "Bar",
+          pie: "Pasta",
+          complianceCheck: "Uygunluk Kontrolü",
+          up: "Artış",
+          down: "Düşüş"
+        },
+        export: {
+          title: "Raporu Dışa Aktar",
+          subtitle: "Kapsamlı raporları çeşitli formatlarda indirin",
+          pdf: "PDF Dışa Aktar",
+          excel: "Excel Dışa Aktar", 
+          csv: "CSV Dışa Aktar"
+        },
+        chartLabels: {
+          yourEmissions: "Sizin Emisyonlarınız",
+          industryAverage: "Sektör Ortalaması",
+          target: "Hedef",
+          excellent: "Mükemmel",
+          co2Emissions: "CO₂ Emisyonları (kg)"
+        },
+        tables: {
+          industryComparison: "Sektör Karşılaştırması",
+          reductionOpportunities: "Azaltma Fırsatları",
+          monthlyComparison: "Aylık Karşılaştırma",
+          month: "Ay",
+          emissions: "Emisyonlar",
+          change: "Değişim",
+          status: "Durum"
+        }
+      },
+      de: {
+        nav: {
+          home: "Startseite",
+          dashboard: "Dashboard",
+          reports: "Berichte",
+          analytics: "Analytik", 
+          settings: "Einstellungen",
+          signOut: "Abmelden"
+        },
+        header: {
+          title: "Erweiterte Berichte",
+          subtitle: "Umfassende Kohlenstoffanalysen und Einblicke"
+        },
+        period: {
+          last7Days: "Letzte 7 Tage",
+          last30Days: "Letzte 30 Tage",
+          last90Days: "Letzte 90 Tage",
+          lastYear: "Letztes Jahr", 
+          customRange: "Benutzerdefinierter Bereich"
+        },
+        generate: {
+          button: "Bericht Erstellen",
+          generating: "Wird erstellt..."
+        },
+        metrics: {
+          totalEmissions: "Gesamtemissionen",
+          emissionsChange: "im Vergleich zum Vorzeitraum",
+          industryBenchmark: "Industrie-Benchmark",
+          benchmarkPercentile: "Top 25%",
+          reductionPotential: "Reduktionspotenzial",
+          reductionSavings: "Ersparnis",
+          complianceStatus: "Compliance-Status",
+          rulesMet: "0/0 Regeln erfüllt"
+        },
+        status: {
+          excellent: "EXZELLENT",
+          good: "GUT",
+          warning: "WARNUNG",
+          poor: "SCHLECHT"
+        },
+        charts: {
+          emissionsTrend: "Emissionstrend",
+          monthlyBreakdown: "Monatliche Aufschlüsselung", 
+          categoryBreakdown: "Kategorieaufschlüsselung",
+          energy: "Energie",
+          transport: "Transport",
+          waste: "Abfall",
+          other: "Andere",
+          line: "Linie",
+          bar: "Balken",
+          pie: "Kuchen",
+          complianceCheck: "Compliance-Prüfung",
+          up: "Steigend",
+          down: "Fallend"
+        },
+        export: {
+          title: "Bericht Exportieren",
+          subtitle: "Umfassende Berichte in verschiedenen Formaten herunterladen",
+          pdf: "PDF Exportieren",
+          excel: "Excel Exportieren", 
+          csv: "CSV Exportieren"
+        },
+        chartLabels: {
+          yourEmissions: "Ihre Emissionen",
+          industryAverage: "Industrie-Durchschnitt",
+          target: "Ziel",
+          excellent: "Exzellent",
+          co2Emissions: "CO₂-Emissionen (kg)"
+        },
+        tables: {
+          industryComparison: "Industrie-Vergleich",
+          reductionOpportunities: "Reduktionsmöglichkeiten",
+          monthlyComparison: "Monatsvergleich",
+          month: "Monat",
+          emissions: "Emissionen",
+          change: "Änderung",
+          status: "Status"
+        }
+      },
+      es: {
+        nav: {
+          home: "Inicio",
+          dashboard: "Panel",
+          reports: "Informes",
+          analytics: "Analíticas",
+          settings: "Configuración", 
+          signOut: "Cerrar Sesión"
+        },
+        header: {
+          title: "Informes Avanzados",
+          subtitle: "Análisis e información integral sobre carbono"
+        },
+        period: {
+          last7Days: "Últimos 7 Días",
+          last30Days: "Últimos 30 Días",
+          last90Days: "Últimos 90 Días",
+          lastYear: "Último Año",
+          customRange: "Rango Personalizado"
+        },
+        generate: {
+          button: "Generar Informe",
+          generating: "Generando..."
+        },
+        metrics: {
+          totalEmissions: "Emisiones Totales",
+          emissionsChange: "desde el último período",
+          industryBenchmark: "Referencia Industrial",
+          benchmarkPercentile: "Top 25%",
+          reductionPotential: "Potencial de Reducción",
+          reductionSavings: "ahorro",
+          complianceStatus: "Estado de Cumplimiento",
+          rulesMet: "0/0 reglas cumplidas"
+        },
+        status: {
+          excellent: "EXCELENTE",
+          good: "BUENO",
+          warning: "ADVERTENCIA",
+          poor: "POBRE"
+        },
+        charts: {
+          emissionsTrend: "Tendencia de Emisiones",
+          monthlyBreakdown: "Desglose Mensual", 
+          categoryBreakdown: "Desglose por Categoría",
+          energy: "Energía",
+          transport: "Transporte",
+          waste: "Residuos",
+          other: "Otros",
+          line: "Línea",
+          bar: "Barra",
+          pie: "Pastel",
+          complianceCheck: "Verificación de Cumplimiento",
+          up: "Subida",
+          down: "Bajada"
+        },
+        export: {
+          title: "Exportar Informe",
+          subtitle: "Descargar informes completos en varios formatos",
+          pdf: "Exportar PDF",
+          excel: "Exportar Excel", 
+          csv: "Exportar CSV"
+        },
+        chartLabels: {
+          yourEmissions: "Sus Emisiones",
+          industryAverage: "Promedio Industrial",
+          target: "Objetivo",
+          excellent: "Excelente",
+          co2Emissions: "Emisiones CO₂ (kg)"
+        },
+        tables: {
+          industryComparison: "Comparación Industrial",
+          reductionOpportunities: "Oportunidades de Reducción",
+          monthlyComparison: "Comparación Mensual",
+          month: "Mes",
+          emissions: "Emisiones",
+          change: "Cambio",
+          status: "Estado"
+        }
+      },
+      it: {
+        nav: {
+          home: "Home",
+          dashboard: "Dashboard",
+          reports: "Report",
+          analytics: "Analitiche",
+          settings: "Impostazioni",
+          signOut: "Esci"
+        },
+        header: {
+          title: "Report Avanzati",
+          subtitle: "Analisi e approfondimenti completi sul carbonio"
+        },
+        period: {
+          last7Days: "Ultimi 7 Giorni",
+          last30Days: "Ultimi 30 Giorni",
+          last90Days: "Ultimi 90 Giorni",
+          lastYear: "Ultimo Anno",
+          customRange: "Intervallo Personalizzato"
+        },
+        generate: {
+          button: "Genera Report",
+          generating: "Generazione..."
+        },
+        metrics: {
+          totalEmissions: "Emissioni Totali",
+          emissionsChange: "dal periodo precedente",
+          industryBenchmark: "Benchmark Settoriale",
+          benchmarkPercentile: "Top 25%",
+          reductionPotential: "Potenziale di Riduzione",
+          reductionSavings: "risparmio",
+          complianceStatus: "Stato di Conformità",
+          rulesMet: "0/0 regole soddisfatte"
+        },
+        status: {
+          excellent: "ECCEZIONALE",
+          good: "BUONO",
+          warning: "ATTENZIONE",
+          poor: "SCARSO"
+        },
+        charts: {
+          emissionsTrend: "Trend delle Emissioni",
+          monthlyBreakdown: "Scomposizione Mensile", 
+          categoryBreakdown: "Scomposizione per Categoria",
+          energy: "Energia",
+          transport: "Trasporti",
+          waste: "Rifiuti",
+          other: "Altro",
+          line: "Linea",
+          bar: "Barra",
+          pie: "Torta",
+          complianceCheck: "Verifica di Conformità",
+          up: "Aumento",
+          down: "Diminuzione"
+        },
+        export: {
+          title: "Esporta Report",
+          subtitle: "Scarica report completi in vari formati",
+          pdf: "Esporta PDF",
+          excel: "Esporta Excel", 
+          csv: "Esporta CSV"
+        },
+        chartLabels: {
+          yourEmissions: "Le Tue Emissioni",
+          industryAverage: "Media Settoriale",
+          target: "Obiettivo",
+          excellent: "Eccellente",
+          co2Emissions: "Emissioni CO₂ (kg)"
+        },
+        tables: {
+          industryComparison: "Confronto Settoriale",
+          reductionOpportunities: "Opportunità di Riduzione",
+          monthlyComparison: "Confronto Mensile",
+          month: "Mese",
+          emissions: "Emissioni",
+          change: "Variazione",
+          status: "Stato"
+        }
+      }
+    };
+
+    // GLOBAL LANGUAGE STATE
+    let currentLanguage = localStorage.getItem('selectedLanguage') || 'en';
+
+    // TRANSLATION FUNCTION
+    function t(key) {
+      const keys = key.split('.');
+      let value = translations[currentLanguage];
+      
+      for (const k of keys) {
+        value = value?.[k];
+      }
+      
+      return value || key;
+    }
+
+    // UPDATE ALL TRANSLATIONS
+    function updateTranslations() {
+      document.querySelectorAll('[data-i18n]').forEach(element => {
+        const key = element.getAttribute('data-i18n');
+        element.innerHTML = t(key);
+      });
+      
+      // Update placeholders
+      document.querySelectorAll('[data-placeholder-i18n]').forEach(element => {
+        const key = element.getAttribute('data-placeholder-i18n');
+        element.placeholder = t(key);
+      });
+      
+      // Update HTML lang attribute
+      document.documentElement.lang = currentLanguage;
+      
+      // Update SEO metadata
+      updateSEOMetadata();
+    }
+
+    // CHANGE LANGUAGE
+    function changeLanguage(lang) {
+      currentLanguage = lang;
+      localStorage.setItem('selectedLanguage', lang);
+      updateTranslations();
+    }
+
+    // UPDATE SEO METADATA
+    function updateSEOMetadata() {
+      const seoData = {
+        en: {
+          title: "NZC IM Reports - Advanced Analytics",
+          description: "Comprehensive carbon analytics and insights for your business"
+        },
+        tr: {
+          title: "NZC IM Raporlar - Gelişmiş Analitikler",
+          description: "İşletmeniz için kapsamlı karbon analitikleri ve içgörüler"
+        },
+        de: {
+          title: "NZC IM Berichte - Erweiterte Analysen",
+          description: "Umfassende Kohlenstoffanalysen und Einblicke für Ihr Unternehmen"
+        },
+        es: {
+          title: "NZC IM Informes - Análisis Avanzados",
+          description: "Análisis e información integral sobre carbono para su negocio"
+        },
+        it: {
+          title: "NZC IM Report - Analisi Avanzate",
+          description: "Analisi e approfondimenti completi sul carbonio per la tua azienda"
+        }
+      };
+      
+      const meta = seoData[currentLanguage];
+      if (meta) {
+        document.title = meta.title;
+        const descMeta = document.querySelector('meta[name="description"]');
+        if (descMeta) descMeta.content = meta.description;
+      }
+    }
+  </script>
+  <title>NZC IM Reports - Advanced Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+  <style>
+    :root {
+      --green: #7a8f2a;
+      --dark: #111827;
+      --muted: #6b7280;
+      --bg: #ffffff;
+      --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+    }
+    
+    .report-card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      transition: all 0.2s ease;
+    }
+    
+    .report-card:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .metric-highlight {
+      background: linear-gradient(135deg, var(--green), #6a7f22);
+      color: white;
+    }
+    
+    .nav-link {
+      transition: all 0.2s ease;
+    }
+    
+    .nav-link:hover {
+      color: var(--green);
+    }
+    
+    .btn-primary {
+      background: var(--green);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+    }
+    
+    .btn-primary:hover {
+      background: #6a7f22;
+      transform: translateY(-1px);
+    }
+    
+    .btn-secondary {
+      background: white;
+      color: var(--green);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      border: 2px solid var(--green);
+      cursor: pointer;
+    }
+    
+    .btn-secondary:hover {
+      background: var(--green);
+      color: white;
+    }
+    
+    .loading-spinner {
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    .chart-container {
+      position: relative;
+      height: 300px;
+    }
+    
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    
+    .status-excellent { background: #10b981; color: white; }
+    .status-good { background: #3b82f6; color: white; }
+    .status-warning { background: #f59e0b; color: white; }
+    .status-poor { background: #ef4444; color: white; }
+
+    /* LANGUAGE SELECTOR - NEW DESIGN */
+    .lang-selector {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 13px;
+    }
+
+    .lang-selector:hover {
+      border-color: var(--green);
+      box-shadow: 0 4px 12px rgba(122,143,42,0.15);
+      transform: translateY(-1px);
+    }
+
+    .lang-flag {
+      opacity: 0.7;
+      transition: opacity 0.2s ease;
+    }
+
+    .lang-selector:hover .lang-flag {
+      opacity: 1;
+    }
+
+    .lang-arrow {
+      transition: transform 0.2s ease;
+    }
+
+    .lang-dropdown {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      margin-top: 8px;
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px) scale(0.95);
+      transition: all 0.2s ease;
+      z-index: 1000;
+      min-width: 140px;
+    }
+
+    .lang-selector:hover > .lang-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .lang-dropdown a {
+      display: block;
+      padding: 8px 12px;
+      color: #374151;
+      text-decoration: none;
+      font-size: 13px;
+      transition: background 0.2s ease;
+      border-radius: 6px;
+      margin: 4px;
+    }
+
+    .lang-dropdown a:hover {
+      background: rgba(122,143,42,0.1);
+      color: var(--green);
+    }
+
+    .lang-selector:hover .lang-arrow {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="bg-white shadow-sm border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex items-center">
+          <div class="flex items-center gap-3">
+            <svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true">
+              <rect width="100" height="100" rx="18" fill="#111827"/>
+              <path d="M30 65 L50 30 L70 65" fill="none" stroke="#7a8f2a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="text-xl font-bold">NZC IM</span>
+          </div>
+        </div>
+        
+        <div class="flex items-center gap-6">
+          <a href="index.html" class="nav-link text-gray-600 hover:text-gray-900" data-i18n="nav.home">Home</a>
+          <a href="dashboard.html" class="nav-link text-gray-600 hover:text-gray-900" data-i18n="nav.dashboard">Dashboard</a>
+          <a href="#" class="nav-link text-green-600 font-semibold" data-i18n="nav.reports">Reports</a>
+          <a href="#" class="nav-link text-gray-600 hover:text-gray-900" data-i18n="nav.analytics">Analytics</a>
+          <a href="#" class="nav-link text-gray-600 hover:text-gray-900" data-i18n="nav.settings">Settings</a>
+          
+          <!-- Language Selector -->
+          <div class="lang-selector">
+            <svg class="lang-flag" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span>English</span>
+            <svg class="lang-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6,9 12,15 18,9"></polyline>
+            </svg>
+            <div class="lang-dropdown">
+              <a href="#" data-lang="en">🇬🇧 English</a>
+              <a href="#" data-lang="tr">🇹🇷 Türkçe</a>
+              <a href="#" data-lang="de">🇩🇪 Deutsch</a>
+              <a href="#" data-lang="es">🇪🇸 Español</a>
+              <a href="#" data-lang="it">🇮🇹 Italiano</a>
+            </div>
+          </div>
+          
+          <button onclick="logout()" class="btn-primary" data-i18n="nav.signOut">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Reports -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Header -->
+    <div class="mb-8">
+      <div class="flex justify-between items-center">
+        <div>
+          <h1 class="text-3xl font-bold text-gray-900" data-i18n="header.title">Advanced Reports</h1>
+          <p class="text-gray-600 mt-2" data-i18n="header.subtitle">Comprehensive carbon analytics and insights</p>
+        </div>
+        <div class="flex gap-3">
+          <select id="period-select" class="px-4 py-2 border border-gray-300 rounded-md">
+            <option value="7" data-i18n="period.last7Days">Last 7 Days</option>
+            <option value="30" selected data-i18n="period.last30Days">Last 30 Days</option>
+            <option value="90" data-i18n="period.last90Days">Last 90 Days</option>
+            <option value="365" data-i18n="period.lastYear">Last Year</option>
+            <option value="custom" data-i18n="period.customRange">Custom Range</option>
+          </select>
+          <button onclick="generateReport()" class="btn-primary">
+            <span id="generate-text" data-i18n="generate.button">Generate Report</span>
+            <span id="generate-spinner" class="loading-spinner hidden">⏳</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key Metrics -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div class="metric-highlight report-card">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-white/80 text-sm" data-i18n="metrics.totalEmissions">Total Emissions</p>
+            <p class="text-2xl font-bold" id="total-emissions">0 kg CO₂</p>
+            <p class="text-white/70 text-xs mt-1" id="emissions-change" data-i18n="metrics.emissionsChange">+0% from last period</p>
+          </div>
+          <svg width="40" height="40" fill="white" opacity="0.3">
+            <rect width="40" height="40" rx="8"/>
+            <path d="M10 25 L20 15 L30 25" stroke="white" stroke-width="3" fill="none"/>
+          </svg>
+        </div>
+      </div>
+      
+      <div class="report-card">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-600 text-sm" data-i18n="metrics.industryBenchmark">Industry Benchmark</p>
+            <p class="text-2xl font-bold text-gray-900" id="benchmark-status" data-i18n="status.good">Good</p>
+            <p class="text-gray-500 text-xs mt-1" id="benchmark-percentile" data-i18n="metrics.benchmarkPercentile">Top 25%</p>
+          </div>
+          <div id="benchmark-badge" class="status-badge status-good" data-i18n="status.good">GOOD</div>
+        </div>
+      </div>
+      
+      <div class="report-card">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-600 text-sm" data-i18n="metrics.reductionPotential">Reduction Potential</p>
+            <p class="text-2xl font-bold text-gray-900" id="reduction-potential">0 kg CO₂</p>
+            <p class="text-gray-500 text-xs mt-1" id="reduction-savings" data-i18n="metrics.reductionSavings">$0 savings</p>
+          </div>
+          <svg width="40" height="40" fill="#e5e7eb">
+            <rect width="40" height="40" rx="8"/>
+            <path d="M10 20 L18 28 L30 10" stroke="#6b7280" stroke-width="3" fill="none"/>
+          </svg>
+        </div>
+      </div>
+      
+      <div class="report-card">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-600 text-sm" data-i18n="metrics.complianceStatus">Compliance Status</p>
+            <p class="text-2xl font-bold text-gray-900" id="compliance-status">Compliant</p>
+            <p class="text-gray-500 text-xs mt-1" id="compliance-rules" data-i18n="metrics.rulesMet">0/0 rules met</p>
+          </div>
+          <div id="compliance-badge" class="status-badge status-excellent">COMPLIANT</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+      <!-- Emissions Trend -->
+      <div class="report-card">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-lg font-semibold" data-i18n="charts.emissionsTrend">Emissions Trend</h3>
+          <div class="flex gap-2">
+            <button onclick="changeChartType('trend', 'line')" class="text-xs px-2 py-1 bg-gray-100 rounded" data-i18n="charts.line">Line</button>
+            <button onclick="changeChartType('trend', 'bar')" class="text-xs px-2 py-1 bg-gray-100 rounded" data-i18n="charts.bar">Bar</button>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="trend-chart"></canvas>
+        </div>
+      </div>
+      
+      <!-- Category Breakdown -->
+      <div class="report-card">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-lg font-semibold" data-i18n="charts.categoryBreakdown">Category Breakdown</h3>
+          <div class="flex gap-2">
+            <button onclick="changeChartType('category', 'doughnut')" class="text-xs px-2 py-1 bg-gray-100 rounded" data-i18n="charts.pie">Pie</button>
+            <button onclick="changeChartType('category', 'bar')" class="text-xs px-2 py-1 bg-gray-100 rounded" data-i18n="charts.bar">Bar</button>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="category-chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Advanced Analytics -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+      <!-- Industry Comparison -->
+      <div class="report-card lg:col-span-2">
+        <h3 class="text-lg font-semibold mb-4" data-i18n="tables.industryComparison">Industry Comparison</h3>
+        <div class="chart-container">
+          <canvas id="benchmark-chart"></canvas>
+        </div>
+      </div>
+      
+      <!-- Top Opportunities -->
+      <div class="report-card">
+        <h3 class="text-lg font-semibold mb-4" data-i18n="tables.reductionOpportunities">Reduction Opportunities</h3>
+        <div id="opportunities-list" class="space-y-3">
+          <!-- Will be populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Detailed Tables -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+      <!-- Monthly Comparison -->
+      <div class="report-card">
+        <h3 class="text-lg font-semibold mb-4" data-i18n="tables.monthlyComparison">Monthly Comparison</h3>
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead>
+              <tr>
+                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase" data-i18n="tables.month">Month</th>
+                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase" data-i18n="tables.emissions">Emissions</th>
+                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase" data-i18n="tables.change">Change</th>
+                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase" data-i18n="tables.status">Status</th>
+              </tr>
+            </thead>
+            <tbody id="monthly-table" class="divide-y divide-gray-200">
+              <!-- Will be populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+      <!-- Compliance Rules -->
+      <div class="report-card">
+        <h3 class="text-lg font-semibold mb-4" data-i18n="charts.complianceCheck">Compliance Check</h3>
+        <div id="compliance-list" class="space-y-3">
+          <!-- Will be populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Export Options -->
+    <div class="report-card">
+      <div class="flex justify-between items-center">
+        <div>
+          <h3 class="text-lg font-semibold" data-i18n="export.title">Export Report</h3>
+          <p class="text-gray-600 text-sm" data-i18n="export.subtitle">Download comprehensive reports in various formats</p>
+        </div>
+        <div class="flex gap-3">
+          <button onclick="exportReport('pdf')" class="btn-secondary" data-i18n="export.pdf">Export PDF</button>
+          <button onclick="exportReport('excel')" class="btn-secondary" data-i18n="export.excel">Export Excel</button>
+          <button onclick="exportReport('csv')" class="btn-secondary" data-i18n="export.csv">Export CSV</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/supabase-client.js"></script>
+  <script src="js/advanced-reporting.js"></script>
+  <script src="js/subscription-service.js"></script>
+  <script>
+    let currentUser = null;
+    let reportData = null;
+    let charts = {};
+    let currentPeriod = 30;
+
+    // Initialize reports
+    document.addEventListener('DOMContentLoaded', async () => {
+      await checkAuth();
+      await checkSubscriptionAndLoadReports();
+    });
+
+    <!-- Check subscription and load appropriate reports -->
+    async function checkSubscriptionAndLoadReports() {
+      const canAccessReports = await NZCIMSubscriptionService.canAccessFeature(currentUser.id, 'advanced_reports');
+      
+      if (!canAccessReports) {
+        showPremiumOnlyView();
+        return;
+      }
+      
+      await loadReportData();
+      initCharts();
+      setupEventListeners();
+    }
+
+    // Show premium-only view for non-subscribers
+    function showPremiumOnlyView() {
+      // Hide all content
+      const main = document.querySelector('main');
+      main.innerHTML = `
+        <div class="max-w-4xl mx-auto text-center py-16">
+          <div class="mb-8">
+            <div class="w-20 h-20 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-6">
+              <svg class="w-10 h-10 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+              </svg>
+            </div>
+            <h1 class="text-3xl font-bold text-gray-900 mb-4">Premium Reports</h1>
+            <p class="text-xl text-gray-600 mb-8">Advanced analytics and reporting are available for premium subscribers only.</p>
+          </div>
+          
+          <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+            <h2 class="text-2xl font-semibold mb-6">Unlock Advanced Analytics</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+              <div class="text-left">
+                <h3 class="font-semibold text-lg mb-4">📊 Advanced Reports Include:</h3>
+                <ul class="space-y-3 text-gray-600">
+                  <li class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                    Industry benchmarking
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                    Compliance reports
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                    Export to PDF/Excel/CSV
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                    Predictive analytics
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                    Unlimited data history
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                    Reduction opportunities
+                  </li>
+                </ul>
+              </div>
+              
+              <div class="text-left">
+                <h3 class="font-semibold text-lg mb-4">🎯 Professional Plan Benefits:</h3>
+                <ul class="space-y-3 text-gray-600">
+                  <li class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                    1,000 records/month
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                    1-year data history
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                    Priority support
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                    Advanced analytics
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                    Cost analysis
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                    Monthly reports
+                  </li>
+                </ul>
+              </div>
+            </div>
+            
+            <div class="flex gap-4 justify-center">
+              <button onclick="upgradeToPremium()" class="bg-green-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors">
+                Upgrade to Professional - $29/month
+              </button>
+              <button onclick="viewPricing()" class="border border-gray-300 px-8 py-3 rounded-lg font-semibold hover:bg-gray-50 transition-colors">
+                View All Plans
+              </button>
+            </div>
+          </div>
+          
+          <div class="text-gray-500">
+            <p>Already have a premium account? <a href="#" onclick="checkSubscription()" class="text-green-600 hover:text-green-700">Check your subscription status</a></p>
+          </div>
+        </div>
+      `;
+    }
+
+    // Upgrade to premium
+    async function upgradeToPremium() {
+      try {
+        showLoading(true);
+        
+        const result = await NZCIMSubscriptionService.upgradeToPremium(currentUser.id, 'professional');
+        
+        if (result.success) {
+          showNotification('Successfully upgraded to Professional plan!', 'success');
+          setTimeout(() => {
+            window.location.reload(); // Reload to show premium features
+          }, 2000);
+        } else {
+          throw result.error;
+        }
+        
+      } catch (error) {
+        console.error('Upgrade error:', error);
+        showNotification('Failed to upgrade. Please try again.', 'error');
+      } finally {
+        showLoading(false);
+      }
+    }
+
+    // View pricing page
+    function viewPricing() {
+      window.location.href = 'pricing.html';
+    }
+
+    // Check subscription status
+    async function checkSubscription() {
+      const { hasSubscription, plan } = await NZCIMSubscriptionService.checkSubscriptionStatus(currentUser.id);
+      
+      if (hasSubscription) {
+        showNotification(`You have the ${plan.name} plan! Reloading...`, 'success');
+        setTimeout(() => {
+          window.location.reload();
+        }, 2000);
+      } else {
+        showNotification('No active subscription found. Please upgrade to access reports.', 'info');
+      }
+    }
+
+    // Check authentication
+    async function checkAuth() {
+      const { data: { user } } = await supabase.auth.getUser();
+      
+      if (!user) {
+        window.location.href = 'index.html';
+        return;
+      }
+      
+      currentUser = user;
+    }
+
+    // Load report data
+    async function loadReportData() {
+      try {
+        showLoading(true);
+        
+        const endDate = new Date();
+        const startDate = new Date();
+        startDate.setDate(startDate.getDate() - currentPeriod);
+
+        // Generate mock comprehensive report data (for demo)
+        reportData = generateMockReportData();
+        
+        // Update UI with report data
+        updateMetrics();
+        updateCharts();
+        updateTables();
+        updateOpportunities();
+        updateCompliance();
+        
+        showLoading(false);
+        
+      } catch (error) {
+        console.error('Error loading report data:', error);
+        showNotification('Failed to load report data', 'error');
+        showLoading(false);
+      }
+    }
+
+    // Generate mock report data for demonstration
+    function generateMockReportData() {
+      const categories = ['energy', 'transport', 'waste', 'supply_chain', 'other'];
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+      
+      return {
+        summary: {
+          total_emissions: 2450.5,
+          record_count: 156,
+          avg_daily_emissions: 81.7,
+          reduction_from_baseline: 12.5
+        },
+        by_category: [
+          { category: 'energy', emissions: 1200, percentage: 49 },
+          { category: 'transport', emissions: 600, percentage: 24 },
+          { category: 'waste', emissions: 350, percentage: 14 },
+          { category: 'supply_chain', emissions: 250, percentage: 10 },
+          { category: 'other', emissions: 50.5, percentage: 3 }
+        ],
+        trend: months.map((month, index) => ({
+          date: month,
+          emissions: 350 + Math.random() * 200 - 100
+        })),
+        analytics: {
+          industryBenchmark: {
+            industry: 'Technology',
+            yourEmissions: 2450.5,
+            industryAverage: 3200,
+            performance: 'good',
+            percentile: 75
+          },
+          yoyComparison: {
+            currentPeriod: 2450.5,
+            previousPeriod: 2800,
+            percentageChange: -12.5,
+            trend: 'decreasing'
+          },
+          reductionOpportunities: [
+            {
+              category: 'Energy',
+              currentEmissions: 1200,
+              potentialSavings: 300,
+              recommendations: ['Switch to renewable energy', 'Improve insulation'],
+              implementationCost: 15000,
+              timeline: '6 months'
+            },
+            {
+              category: 'Transport',
+              currentEmissions: 600,
+              potentialSavings: 180,
+              recommendations: ['Electric vehicle fleet', 'Remote work policy'],
+              implementationCost: 50000,
+              timeline: '12 months'
+            }
+          ],
+          compliance: {
+            overallStatus: 'compliant',
+            rules: [
+              { rule: 'Annual Reporting', status: 'compliant', requirement: '< 5000 kg CO2/year' },
+              { rule: 'Monthly Monitoring', status: 'compliant', requirement: 'Regular tracking' },
+              { rule: 'Reduction Target', status: 'warning', requirement: '10% reduction by 2025' }
+            ]
+          },
+          costAnalysis: {
+            totalCost: 122.5,
+            costPerTon: 50,
+            potentialSavings: 15000,
+            taxImplications: 25
+          }
+        }
+      };
+    }
+
+    // Update metrics
+    function updateMetrics() {
+      document.getElementById('total-emissions').textContent = `${reportData.summary.total_emissions.toFixed(1)} kg CO₂`;
+      document.getElementById('emissions-change').textContent = `${reportData.analytics.yoyComparison.percentageChange > 0 ? '+' : ''}${reportData.analytics.yoyComparison.percentageChange.toFixed(1)}% ${t('metrics.emissionsChange')}`;
+      
+      document.getElementById('benchmark-status').textContent = reportData.analytics.industryBenchmark.performance.toUpperCase();
+      document.getElementById('benchmark-percentile').textContent = `Top ${100 - reportData.analytics.industryBenchmark.percentile}%`;
+      
+      const totalSavings = reportData.analytics.reductionOpportunities.reduce((sum, opp) => sum + opp.potentialSavings, 0);
+      document.getElementById('reduction-potential').textContent = `${totalSavings.toFixed(0)} kg CO₂`;
+      document.getElementById('reduction-savings').textContent = `$${(totalSavings * 0.05).toFixed(0)} ${t('metrics.reductionSavings')}`;
+      
+      document.getElementById('compliance-status').textContent = reportData.analytics.compliance.overallStatus.toUpperCase();
+      document.getElementById('compliance-rules').textContent = `${reportData.analytics.compliance.rules.filter(r => r.status === 'compliant').length}/${reportData.analytics.compliance.rules.length} ${t('metrics.rulesMet')}`;
+      
+      // Update badges
+      updateBadge('benchmark-badge', reportData.analytics.industryBenchmark.performance);
+      updateBadge('compliance-badge', reportData.analytics.compliance.overallStatus);
+    }
+
+    // Update badge styles
+    function updateBadge(elementId, status) {
+      const element = document.getElementById(elementId);
+      element.className = 'status-badge';
+      
+      // Update badge text with translation
+      element.textContent = t(`status.${status}`);
+      
+      switch(status) {
+        case 'excellent':
+        case 'compliant':
+          element.classList.add('status-excellent');
+          break;
+        case 'good':
+          element.classList.add('status-good');
+          break;
+        case 'warning':
+          element.classList.add('status-warning');
+          break;
+        case 'poor':
+        case 'non_compliant':
+          element.classList.add('status-poor');
+          break;
+      }
+    }
+
+    // Initialize charts
+    function initCharts() {
+      // Trend chart
+      const trendCtx = document.getElementById('trend-chart').getContext('2d');
+      charts.trend = new Chart(trendCtx, {
+        type: 'line',
+        data: {
+          labels: reportData.trend.map(t => t.date),
+          datasets: [{
+            label: 'CO₂ Emissions (kg)',
+            data: reportData.trend.map(t => t.emissions),
+            borderColor: '#7a8f2a',
+            backgroundColor: 'rgba(122, 143, 42, 0.1)',
+            tension: 0.4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+
+      // Category chart
+      const categoryCtx = document.getElementById('category-chart').getContext('2d');
+      charts.category = new Chart(categoryCtx, {
+        type: 'doughnut',
+        data: {
+          labels: reportData.by_category.map(c => c.category.charAt(0).toUpperCase() + c.category.slice(1)),
+          datasets: [{
+            data: reportData.by_category.map(c => c.emissions),
+            backgroundColor: ['#7a8f2a', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6']
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'right' }
+          }
+        }
+      });
+
+      // Benchmark chart
+      const benchmarkCtx = document.getElementById('benchmark-chart').getContext('2d');
+      charts.benchmark = new Chart(benchmarkCtx, {
+        type: 'bar',
+        data: {
+          labels: [t('charts.yourEmissions'), t('charts.industryAverage'), t('charts.target'), t('charts.excellent')],
+          datasets: [{
+            label: t('charts.co2Emissions'),
+            data: [
+              reportData.analytics.industryBenchmark.yourEmissions,
+              reportData.analytics.industryBenchmark.industryAverage,
+              reportData.analytics.industryBenchmark.industryAverage * 0.8,
+              reportData.analytics.industryBenchmark.industryAverage * 0.5
+            ],
+            backgroundColor: ['#7a8f2a', '#3b82f6', '#f59e0b', '#10b981']
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+    }
+
+    // Update charts
+    function updateCharts() {
+      Object.values(charts).forEach(chart => {
+        if (chart) chart.update();
+      });
+    }
+
+    // Update tables
+    function updateTables() {
+      // Monthly comparison table
+      const monthlyTable = document.getElementById('monthly-table');
+      monthlyTable.innerHTML = '';
+      
+      reportData.trend.forEach((month, index) => {
+        const change = index > 0 ? ((month.emissions - reportData.trend[index-1].emissions) / reportData.trend[index-1].emissions * 100) : 0;
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td class="px-4 py-3 text-sm">${month.date}</td>
+          <td class="px-4 py-3 text-sm font-medium">${month.emissions.toFixed(1)} kg</td>
+          <td class="px-4 py-3 text-sm ${change > 0 ? 'text-red-600' : 'text-green-600'}">${change > 0 ? '+' : ''}${change.toFixed(1)}%</td>
+        `;
+        row.innerHTML += `
+          <td class="px-4 py-3 text-sm">
+            <span class="status-badge ${change > 0 ? 'status-warning' : 'status-good'}">${change > 0 ? t('charts.up') : t('charts.down')}</span>
+          </td>
+        `;
+        monthlyTable.appendChild(row);
+      });
+    }
+
+    // Update opportunities
+    function updateOpportunities() {
+      const opportunitiesList = document.getElementById('opportunities-list');
+      opportunitiesList.innerHTML = '';
+      
+      reportData.analytics.reductionOpportunities.forEach(opp => {
+        const item = document.createElement('div');
+        item.className = 'border-l-4 border-green-500 pl-4';
+        item.innerHTML = `
+          <div class="flex justify-between items-start">
+            <div>
+              <h4 class="font-medium text-gray-900">${opp.category}</h4>
+              <p class="text-sm text-gray-600 mt-1">Potential savings: ${opp.potentialSavings} kg CO₂</p>
+              <p class="text-xs text-gray-500 mt-1">Cost: $${opp.implementationCost.toLocaleString()} • Timeline: ${opp.timeline}</p>
+            </div>
+            <div class="text-right">
+              <div class="text-lg font-bold text-green-600">${opp.potentialSavings}</div>
+              <div class="text-xs text-gray-500">kg CO₂</div>
+            </div>
+          </div>
+        `;
+        opportunitiesList.appendChild(item);
+      });
+    }
+
+    // Update compliance
+    function updateCompliance() {
+      const complianceList = document.getElementById('compliance-list');
+      complianceList.innerHTML = '';
+      
+      reportData.analytics.compliance.rules.forEach(rule => {
+        const item = document.createElement('div');
+        item.className = 'flex items-center justify-between';
+        item.innerHTML = `
+          <div class="flex-1">
+            <h4 class="font-medium text-gray-900">${rule.rule}</h4>
+            <p class="text-sm text-gray-600">${rule.requirement}</p>
+          </div>
+          <div class="status-badge ${rule.status === 'compliant' ? 'status-excellent' : 'status-warning'}">
+            ${rule.status.toUpperCase()}
+          </div>
+        `;
+        complianceList.appendChild(item);
+      });
+    }
+
+    // Setup event listeners
+    function setupEventListeners() {
+      document.getElementById('period-select').addEventListener('change', (e) => {
+        currentPeriod = parseInt(e.target.value);
+        if (currentPeriod !== 'custom') {
+          loadReportData();
+        }
+      });
+    }
+
+    // Generate report
+    async function generateReport() {
+      showLoading(true);
+      
+      // Simulate report generation
+      setTimeout(() => {
+        loadReportData();
+        showNotification('Report generated successfully!', 'success');
+      }, 2000);
+    }
+
+    // Change chart type
+    function changeChartType(chartName, type) {
+      if (charts[chartName]) {
+        charts[chartName].config.type = type;
+        charts[chartName].update();
+      }
+    }
+
+    // Export report
+    async function exportReport(format) {
+      showNotification(`Generating ${format.toUpperCase()} report...`, 'info');
+      
+      // Simulate export generation
+      setTimeout(() => {
+        // Create mock download
+        const content = generateMockExportContent(format);
+        downloadFile(content, `carbon-report.${format}`, getMimeType(format));
+        showNotification(`${format.toUpperCase()} report downloaded successfully!`, 'success');
+      }, 1500);
+    }
+
+    // Generate mock export content
+    function generateMockExportContent(format) {
+      if (format === 'csv') {
+        return 'Date,Category,Emissions,Status\n' + 
+               reportData.trend.map(t => `${t.date},Energy,${t.emissions.toFixed(1)},Active`).join('\n');
+      } else if (format === 'pdf') {
+        return 'PDF content would be generated here';
+      } else {
+        return 'Excel content would be generated here';
+      }
+    }
+
+    // Download file
+    function downloadFile(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Get MIME type
+    function getMimeType(format) {
+      const types = {
+        pdf: 'application/pdf',
+        excel: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        csv: 'text/csv'
+      };
+      return types[format] || 'application/octet-stream';
+    }
+
+    // Show loading
+    function showLoading(show) {
+      const spinner = document.getElementById('generate-spinner');
+      const text = document.getElementById('generate-text');
+      
+      if (show) {
+        spinner.classList.remove('hidden');
+        text.textContent = 'Generating...';
+      } else {
+        spinner.classList.add('hidden');
+        text.textContent = 'Generate Report';
+      }
+    }
+
+    // Show notification
+    function showNotification(message, type = 'success') {
+      const notification = document.createElement('div');
+      
+      const colors = {
+        success: '#7a8f2a',
+        error: '#ef4444',
+        info: '#3b82f6',
+        warning: '#f59e0b'
+      };
+      
+      notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: ${colors[type]};
+        color: white;
+        padding: 16px 24px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        z-index: 10000;
+        font-size: 14px;
+        font-weight: 500;
+        max-width: 300px;
+      `;
+      
+      notification.textContent = message;
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        document.body.removeChild(notification);
+      }, 4000);
+    }
+
+    // Logout
+    async function logout() {
+      await supabase.auth.signOut();
+      window.location.href = 'index.html';
+    }
+
+    // LANGUAGE INITIALIZATION
+    document.addEventListener('DOMContentLoaded', function() {
+      updateTranslations();
+      
+      // Update language selector display
+      const langDisplay = document.querySelector('.lang-selector span:nth-child(2)');
+      if (langDisplay) {
+        const langNames = {
+          en: 'English',
+          tr: 'Türkçe', 
+          de: 'Deutsch',
+          es: 'Español',
+          it: 'Italiano'
+        };
+        langDisplay.textContent = langNames[currentLanguage];
+      }
+      
+      // Add language dropdown handlers
+      document.querySelectorAll('.lang-dropdown a').forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const lang = this.getAttribute('data-lang');
+          if (lang) {
+            changeLanguage(lang);
+            // Update display immediately
+            if (langDisplay) {
+              const langNames = {
+                en: 'English',
+                tr: 'Türkçe', 
+                de: 'Deutsch',
+                es: 'Español',
+                it: 'Italiano'
+              };
+              langDisplay.textContent = langNames[lang];
+            }
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

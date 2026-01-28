@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NZC IM Dashboard - Comprehensive carbon management and analytics platform">
+  <script>
+    // LANGUAGE TRANSLATIONS FOR DASHBOARD
+    const translations = {
+      en: {
+        nav: {
+          home: "Home",
+          analytics: "Analytics",
+          reports: "Reports", 
+          settings: "Settings",
+          signOut: "Sign Out"
+        },
+        dashboard: {
+          title: "Dashboard",
+          subtitle: "Your carbon footprint overview",
+          welcome: "Welcome back!",
+          period: "Last 30 Days"
+        },
+        metrics: {
+          totalEmissions: "Total Emissions",
+          emissionsChange: "from last period",
+          reductionGoal: "Reduction Goal",
+          progress: "Progress",
+          carbonOffset: "Carbon Offset",
+          offsetProjects: "Offset Projects",
+          recordsCount: "Records Count",
+          monthlyAverage: "Monthly Average"
+        },
+        charts: {
+          emissionsTrend: "Emissions Trend",
+          monthlyBreakdown: "Monthly Breakdown",
+          categoryBreakdown: "Category Breakdown",
+          energy: "Energy",
+          transport: "Transport",
+          waste: "Waste",
+          other: "Other"
+        },
+        tables: {
+          recentRecords: "Recent Records",
+          date: "Date",
+          category: "Category", 
+          source: "Source",
+          emissions: "Emissions",
+          status: "Status"
+        },
+        actions: {
+          addRecord: "Add Record"
+        }
+      },
+      tr: {
+        nav: {
+          home: "Ana Sayfa",
+          analytics: "Analitik",
+          reports: "Raporlar",
+          settings: "Ayarlar", 
+          signOut: "Çıkış Yap"
+        },
+        dashboard: {
+          title: "Panel",
+          subtitle: "Karbon ayak izi genel görünümü",
+          welcome: "Hoş geldiniz!",
+          period: "Son 30 Gün"
+        },
+        metrics: {
+          totalEmissions: "Toplam Emisyonlar",
+          emissionsChange: "önceki dönemden",
+          reductionGoal: "Azaltma Hedefi",
+          progress: "İlerleme",
+          carbonOffset: "Karbon Dengeleme",
+          offsetProjects: "Dengeleme Projeleri",
+          recordsCount: "Kayıt Sayısı",
+          monthlyAverage: "Aylık Ortalama"
+        },
+        charts: {
+          emissionsTrend: "Emisyon Trendi",
+          monthlyBreakdown: "Aylık Döküm",
+          categoryBreakdown: "Kategori Dökümü",
+          energy: "Enerji",
+          transport: "Ulaşım",
+          waste: "Atık",
+          other: "Diğer"
+        },
+        tables: {
+          recentRecords: "Son Kayıtlar",
+          date: "Tarih",
+          category: "Kategori", 
+          source: "Kaynak",
+          emissions: "Emisyonlar",
+          status: "Durum"
+        },
+        actions: {
+          addRecord: "Kayıt Ekle"
+        }
+      },
+      de: {
+        nav: {
+          home: "Startseite",
+          analytics: "Analytik",
+          reports: "Berichte",
+          settings: "Einstellungen",
+          signOut: "Abmelden"
+        },
+        dashboard: {
+          title: "Dashboard",
+          subtitle: "Ihr CO₂-Fußabdruck-Überblick",
+          welcome: "Willkommen zurück!",
+          period: "Letzte 30 Tage"
+        },
+        metrics: {
+          totalEmissions: "Gesamtemissionen",
+          emissionsChange: "im Vergleich zum Vorzeitraum",
+          reductionGoal: "Reduktionsziel",
+          progress: "Fortschritt",
+          carbonOffset: "Kohlenstoffausgleich",
+          offsetProjects: "Ausgleichsprojekte",
+          recordsCount: "Datensatz Anzahl",
+          monthlyAverage: "Monatlicher Durchschnitt"
+        },
+        charts: {
+          emissionsTrend: "Emissionstrend",
+          monthlyBreakdown: "Monatliche Aufschlüsselung",
+          categoryBreakdown: "Kategorieaufschlüsselung",
+          energy: "Energie",
+          transport: "Transport",
+          waste: "Abfall",
+          other: "Andere"
+        },
+        tables: {
+          recentRecords: "Aktuelle Datensätze",
+          date: "Datum",
+          category: "Kategorie", 
+          source: "Quelle",
+          emissions: "Emissionen",
+          status: "Status"
+        },
+        actions: {
+          addRecord: "Datensatz Hinzufügen"
+        }
+      },
+      es: {
+        nav: {
+          home: "Inicio",
+          analytics: "Analíticas",
+          reports: "Informes",
+          settings: "Configuración",
+          signOut: "Cerrar Sesión"
+        },
+        dashboard: {
+          title: "Panel",
+          subtitle: "Resumen de su huella de carbono",
+          welcome: "¡Bienvenido de nuevo!",
+          period: "Últimos 30 Días"
+        },
+        metrics: {
+          totalEmissions: "Emisiones Totales",
+          emissionsChange: "desde el último período",
+          reductionGoal: "Objetivo de Reducción",
+          progress: "Progreso",
+          carbonOffset: "Compensación de Carbono",
+          offsetProjects: "Proyectos de Compensación",
+          recordsCount: "Número de Registros",
+          monthlyAverage: "Promedio Mensual"
+        },
+        charts: {
+          emissionsTrend: "Tendencia de Emisiones",
+          monthlyBreakdown: "Desglose Mensual",
+          categoryBreakdown: "Desglose por Categoría",
+          energy: "Energía",
+          transport: "Transporte",
+          waste: "Residuos",
+          other: "Otros"
+        },
+        tables: {
+          recentRecords: "Registros Recientes",
+          date: "Fecha",
+          category: "Categoría", 
+          source: "Fuente",
+          emissions: "Emisiones",
+          status: "Estado"
+        },
+        actions: {
+          addRecord: "Agregar Registro"
+        }
+      },
+      it: {
+        nav: {
+          home: "Home",
+          analytics: "Analitiche",
+          reports: "Report",
+          settings: "Impostazioni",
+          signOut: "Esci"
+        },
+        dashboard: {
+          title: "Dashboard",
+          subtitle: "Panoramica dell'impronta di carbonio",
+          welcome: "Bentornato!",
+          period: "Ultimi 30 Giorni"
+        },
+        metrics: {
+          totalEmissions: "Emissioni Totali",
+          emissionsChange: "dal periodo precedente",
+          reductionGoal: "Obiettivo di Riduzione",
+          progress: "Progresso",
+          carbonOffset: "Compensazione del Carbonio",
+          offsetProjects: "Progetti di Compensazione",
+          recordsCount: "Numero di Record",
+          monthlyAverage: "Media Mensile"
+        },
+        charts: {
+          emissionsTrend: "Trend delle Emissioni",
+          monthlyBreakdown: "Scomposizione Mensile",
+          categoryBreakdown: "Scomposizione per Categoria",
+          energy: "Energia",
+          transport: "Trasporti",
+          waste: "Rifiuti",
+          other: "Altro"
+        },
+        tables: {
+          recentRecords: "Record Recenti",
+          date: "Data",
+          category: "Categoria", 
+          source: "Fonte",
+          emissions: "Emissioni",
+          status: "Stato"
+        },
+        actions: {
+          addRecord: "Aggiungi Record"
+        }
+      }
+    };
+
+    // GLOBAL LANGUAGE STATE
+    let currentLanguage = localStorage.getItem('selectedLanguage') || 'en';
+
+    // TRANSLATION FUNCTION
+    function t(key) {
+      const keys = key.split('.');
+      let value = translations[currentLanguage];
+      
+      for (const k of keys) {
+        value = value?.[k];
+      }
+      
+      return value || key;
+    }
+
+    // UPDATE ALL TRANSLATIONS
+    function updateTranslations() {
+      document.querySelectorAll('[data-i18n]').forEach(element => {
+        const key = element.getAttribute('data-i18n');
+        element.innerHTML = t(key);
+      });
+      
+      // Update placeholders
+      document.querySelectorAll('[data-placeholder-i18n]').forEach(element => {
+        const key = element.getAttribute('data-placeholder-i18n');
+        element.placeholder = t(key);
+      });
+      
+      // Update HTML lang attribute
+      document.documentElement.lang = currentLanguage;
+      
+      // Update SEO metadata
+      updateSEOMetadata();
+    }
+
+    // CHANGE LANGUAGE
+    function changeLanguage(lang) {
+      currentLanguage = lang;
+      localStorage.setItem('selectedLanguage', lang);
+      updateTranslations();
+    }
+
+    // UPDATE SEO METADATA
+    function updateSEOMetadata() {
+      const seoData = {
+        en: {
+          title: "NZC IM Dashboard - Net Zero Carbon Platform",
+          description: "Comprehensive carbon management and analytics platform"
+        },
+        tr: {
+          title: "NZC IM Panel - Net Zero Karbon Platformu", 
+          description: "Kapsamlı karbon yönetimi ve analitik platformu"
+        },
+        de: {
+          title: "NZC IM Dashboard - Net Zero Kohlenstoffplattform",
+          description: "Umfassende Kohlenstoffmanagement- und Analyseplattform"
+        },
+        es: {
+          title: "NZC IM Panel - Plataforma de Carbono Cero Neto",
+          description: "Plataforma integral de gestión y análisis de carbono"
+        },
+        it: {
+          title: "NZC IM Dashboard - Piattaforma Carbonio Zero Netto",
+          description: "Piattaforma completa di gestione e analisi del carbonio"
+        }
+      };
+      
+      const meta = seoData[currentLanguage];
+      if (meta) {
+        document.title = meta.title;
+        const descMeta = document.querySelector('meta[name="description"]');
+        if (descMeta) descMeta.content = meta.description;
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --green: #7a8f2a;
+      --dark: #111827;
+      --muted: #6b7280;
+      --bg: #ffffff;
+      --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+    }
+    
+    .dashboard-card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      transition: all 0.2s ease;
+    }
+    
+    .dashboard-card:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .metric-card {
+      background: linear-gradient(135deg, var(--green), #6a7f22);
+      color: white;
+    }
+    
+    .nav-link {
+      transition: all 0.2s ease;
+    }
+    
+    .nav-link:hover {
+      color: var(--green);
+    }
+    
+    .btn-primary {
+      background: var(--green);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+    
+    .btn-primary:hover {
+      background: #6a7f22;
+      transform: translateY(-1px);
+    }
+    
+    .loading-spinner {
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* LANGUAGE SELECTOR - NEW DESIGN */
+    .lang-selector {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 13px;
+    }
+
+    .lang-selector:hover {
+      border-color: var(--green);
+      box-shadow: 0 4px 12px rgba(122,143,42,0.15);
+      transform: translateY(-1px);
+    }
+
+    .lang-flag {
+      opacity: 0.7;
+      transition: opacity 0.2s ease;
+    }
+
+    .lang-selector:hover .lang-flag {
+      opacity: 1;
+    }
+
+    .lang-arrow {
+      transition: transform 0.2s ease;
+    }
+
+    .lang-dropdown {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      margin-top: 8px;
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px) scale(0.95);
+      transition: all 0.2s ease;
+      z-index: 9999;
+      min-width: 140px;
+    }
+
+    .lang-selector:hover > .lang-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .lang-dropdown a {
+      display: block;
+      padding: 8px 12px;
+      color: #374151;
+      text-decoration: none;
+      font-size: 13px;
+      transition: background 0.2s ease;
+      border-radius: 6px;
+      margin: 4px;
+    }
+
+    .lang-dropdown a:hover {
+      background: rgba(122,143,42,0.1);
+      color: var(--green);
+    }
+
+    .lang-selector:hover .lang-arrow {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="bg-white shadow-sm border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex items-center">
+          <div class="flex items-center gap-3">
+            <svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true">
+              <rect width="100" height="100" rx="18" fill="#111827"/>
+              <path d="M30 65 L50 30 L70 65" fill="none" stroke="#7a8f2a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="text-xl font-bold">NZC IM</span>
+          </div>
+        </div>
+        
+        <div class="flex items-center gap-6">
+          <a href="index.html" class="nav-link text-gray-600 hover:text-gray-900" data-i18n="nav.home">Home</a>
+          <a href="#" class="nav-link text-gray-600 hover:text-gray-900" data-i18n="nav.analytics">Analytics</a>
+          <a href="reports.html" class="nav-link text-gray-600 hover:text-gray-900" data-i18n="nav.reports">Reports</a>
+          <a href="#" class="nav-link text-gray-600 hover:text-gray-900" data-i18n="nav.settings">Settings</a>
+          
+          <!-- Language Selector -->
+          <div class="lang-selector">
+            <svg class="lang-flag" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span>English</span>
+            <svg class="lang-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6,9 12,15 18,9"></polyline>
+            </svg>
+            <div class="lang-dropdown">
+              <a href="#" data-lang="en">🇬🇧 English</a>
+              <a href="#" data-lang="tr">🇹🇷 Türkçe</a>
+              <a href="#" data-lang="de">🇩🇪 Deutsch</a>
+              <a href="#" data-lang="es">🇪🇸 Español</a>
+              <a href="#" data-lang="it">🇮🇹 Italiano</a>
+            </div>
+          </div>
+          
+          <button onclick="logout()" class="btn-primary" data-i18n="nav.signOut">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Premium Upgrade Banner -->
+<div class="bg-gradient-to-r from-yellow-50 to-orange-50 border-l-4 border-yellow-400 p-4 mb-6 rounded-lg">
+  <div class="flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center">
+        <svg class="w-5 h-5 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+        </svg>
+      </div>
+      <div>
+        <h3 class="text-sm font-semibold text-yellow-800">Upgrade to Premium</h3>
+        <p class="text-xs text-yellow-700">Unlock advanced analytics and industry benchmarking</p>
+      </div>
+    </div>
+    <button onclick="window.location.href='pricing.html'" class="bg-yellow-600 text-white px-4 py-2 rounded-md text-sm font-semibold hover:bg-yellow-700 transition-colors">
+      Upgrade Now - $29/mo
+    </button>
+  </div>
+</div>
+
+<!-- Main Dashboard -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-900" data-i18n="dashboard.title">Dashboard</h1>
+      <p class="text-gray-600 mt-2" data-i18n="dashboard.subtitle">Track your carbon footprint and environmental impact</p>
+    </div>
+
+    <!-- Metrics Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div class="metric-card dashboard-card">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-white/80 text-sm" data-i18n="metrics.totalEmissions">Total Emissions</p>
+            <p class="text-2xl font-bold" id="total-emissions">0 kg CO₂</p>
+          </div>
+          <svg width="40" height="40" fill="white" opacity="0.3">
+            <rect width="40" height="40" rx="8"/>
+            <path d="M10 25 L20 15 L30 25" stroke="white" stroke-width="3" fill="none"/>
+          </svg>
+        </div>
+      </div>
+      
+      <div class="dashboard-card">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-600 text-sm" data-i18n="metrics.recordsCount">Records Count</p>
+            <p class="text-2xl font-bold text-gray-900" id="records-count">0</p>
+          </div>
+          <svg width="40" height="40" fill="#e5e7eb">
+            <rect width="40" height="40" rx="8"/>
+            <path d="M12 20 L20 12 L28 20" stroke="#6b7280" stroke-width="3" fill="none"/>
+          </svg>
+        </div>
+      </div>
+      
+      <div class="dashboard-card">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-600 text-sm" data-i18n="metrics.monthlyAverage">Monthly Average</p>
+            <p class="text-2xl font-bold text-gray-900" id="monthly-avg">0 kg CO₂</p>
+          </div>
+          <svg width="40" height="40" fill="#e5e7eb">
+            <rect width="40" height="40" rx="8"/>
+            <circle cx="20" cy="20" r="8" fill="#6b7280"/>
+          </svg>
+        </div>
+      </div>
+      
+      <div class="dashboard-card">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-600 text-sm" data-i18n="metrics.reductionGoal">Reduction Goal</p>
+            <p class="text-2xl font-bold text-gray-900" id="reduction-goal">25%</p>
+          </div>
+          <svg width="40" height="40" fill="#e5e7eb">
+            <rect width="40" height="40" rx="8"/>
+            <path d="M10 20 L18 28 L30 10" stroke="#6b7280" stroke-width="3" fill="none"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+      <!-- Emissions Chart -->
+      <div class="dashboard-card">
+        <h3 class="text-lg font-semibold mb-4" data-i18n="charts.emissionsTrend">Emissions Trend</h3>
+        <canvas id="emissions-chart" width="400" height="200"></canvas>
+      </div>
+      
+      <!-- Category Breakdown -->
+      <div class="dashboard-card">
+        <h3 class="text-lg font-semibold mb-4" data-i18n="charts.categoryBreakdown">Category Breakdown</h3>
+        <canvas id="category-chart" width="400" height="200"></canvas>
+      </div>
+    </div>
+
+    <!-- Recent Records -->
+    <div class="dashboard-card">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-semibold" data-i18n="tables.recentRecords">Recent Records</h3>
+        <button onclick="addNewRecord()" class="btn-primary" data-i18n="actions.addRecord">Add Record</button>
+      </div>
+      
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead>
+            <tr>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider" data-i18n="tables.date">Date</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider" data-i18n="tables.category">Category</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider" data-i18n="tables.source">Source</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider" data-i18n="tables.emissions">Emissions</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider" data-i18n="tables.status">Status</th>
+            </tr>
+          </thead>
+          <tbody id="records-table" class="bg-white divide-y divide-gray-200">
+            <!-- Records will be loaded here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add Record Modal -->
+  <div id="add-record-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+    <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+      <div class="mt-3">
+        <h3 class="text-lg font-semibold">Add Carbon Record</h3>
+        <form id="add-record-form" class="mt-4 space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Category</label>
+            <select name="category" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border">
+              <option value="energy">Energy</option>
+              <option value="transport">Transport</option>
+              <option value="waste">Waste</option>
+              <option value="supply_chain">Supply Chain</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Source</label>
+            <input type="text" name="source" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border" required>
+          </div>
+          
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Emissions (kg CO₂)</label>
+            <input type="number" name="emissions" step="0.01" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border" required>
+          </div>
+          
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Period Start</label>
+            <input type="date" name="period_start" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border" required>
+          </div>
+          
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Period End</label>
+            <input type="date" name="period_end" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border" required>
+          </div>
+          
+          <div class="flex gap-3">
+            <button type="submit" class="btn-primary">Save Record</button>
+            <button type="button" onclick="closeAddRecordModal()" class="px-4 py-2 border border-gray-300 rounded-md">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/supabase-client.js"></script>
+  <script>
+    let currentUser = null;
+    let emissionsChart = null;
+    let categoryChart = null;
+
+    // Initialize dashboard
+    document.addEventListener('DOMContentLoaded', async () => {
+      await checkAuth();
+      await loadDashboardData();
+      initCharts();
+    });
+
+    // Check authentication
+    async function checkAuth() {
+      const { data: { user } } = await supabase.auth.getUser();
+      
+      if (!user) {
+        window.location.href = 'index.html';
+        return;
+      }
+      
+      currentUser = user;
+      document.getElementById('user-email').textContent = user.email;
+    }
+
+    // Load dashboard data
+    async function loadDashboardData() {
+      try {
+        const { data, error } = await NZCIMService.getDashboardData(currentUser.id);
+        
+        if (error) throw error;
+        
+        // Update metrics
+        document.getElementById('total-emissions').textContent = `${data.total_emissions || 0} kg CO₂`;
+        document.getElementById('records-count').textContent = data.record_count || 0;
+        document.getElementById('monthly-avg').textContent = `${data.monthly_average || 0} kg CO₂`;
+        
+        // Load recent records
+        await loadRecentRecords();
+        
+      } catch (error) {
+        console.error('Error loading dashboard:', error);
+        showNotification('Failed to load dashboard data', 'error');
+      }
+    }
+
+    // Load recent records
+    async function loadRecentRecords() {
+      try {
+        const { data, error } = await NZCIMService.getCarbonHistory(currentUser.id, 10);
+        
+        if (error) throw error;
+        
+        const tbody = document.getElementById('records-table');
+        tbody.innerHTML = '';
+        
+        data.forEach(record => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+              ${new Date(record.created_at).toLocaleDateString()}
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+              <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                ${record.category}
+              </span>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${record.source}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${record.emissions_kg} kg</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+              <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${record.verified ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}">
+                ${record.verified ? 'Verified' : 'Pending'}
+              </span>
+            </td>
+          `;
+          tbody.appendChild(row);
+        });
+        
+        // Update charts
+        updateCharts(data);
+        
+      } catch (error) {
+        console.error('Error loading records:', error);
+      }
+    }
+
+    // Initialize charts
+    function initCharts() {
+      // Emissions trend chart
+      const emissionsCtx = document.getElementById('emissions-chart').getContext('2d');
+      emissionsChart = new Chart(emissionsCtx, {
+        type: 'line',
+        data: {
+          labels: [],
+          datasets: [{
+            label: 'CO₂ Emissions (kg)',
+            data: [],
+            borderColor: '#7a8f2a',
+            backgroundColor: 'rgba(122, 143, 42, 0.1)',
+            tension: 0.4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false
+        }
+      });
+
+      // Category breakdown chart
+      const categoryCtx = document.getElementById('category-chart').getContext('2d');
+      categoryChart = new Chart(categoryCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Energy', 'Transport', 'Waste', 'Supply Chain', 'Other'],
+          datasets: [{
+            data: [0, 0, 0, 0, 0],
+            backgroundColor: [
+              '#7a8f2a',
+              '#3b82f6',
+              '#f59e0b',
+              '#ef4444',
+              '#8b5cf6'
+            ]
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false
+        }
+      });
+    }
+
+    // Update charts with data
+    function updateCharts(records) {
+      if (!records || records.length === 0) return;
+
+      // Update emissions trend
+      const sortedRecords = [...records].sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+      const labels = sortedRecords.map(r => new Date(r.created_at).toLocaleDateString());
+      const data = sortedRecords.map(r => r.emissions_kg);
+
+      emissionsChart.data.labels = labels;
+      emissionsChart.data.datasets[0].data = data;
+      emissionsChart.update();
+
+      // Update category breakdown
+      const categoryData = {
+        energy: 0,
+        transport: 0,
+        waste: 0,
+        supply_chain: 0,
+        other: 0
+      };
+
+      records.forEach(record => {
+        if (categoryData.hasOwnProperty(record.category)) {
+          categoryData[record.category] += record.emissions_kg;
+        }
+      });
+
+      categoryChart.data.datasets[0].data = Object.values(categoryData);
+      categoryChart.update();
+    }
+
+    // Add new record
+    function addNewRecord() {
+      document.getElementById('add-record-modal').classList.remove('hidden');
+    }
+
+    function closeAddRecordModal() {
+      document.getElementById('add-record-modal').classList.add('hidden');
+      document.getElementById('add-record-form').reset();
+    }
+
+    // Handle add record form submission
+    document.getElementById('add-record-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const formData = new FormData(e.target);
+      const recordData = {
+        category: formData.get('category'),
+        source: formData.get('source'),
+        emissions_kg: parseFloat(formData.get('emissions')),
+        period_start: formData.get('period_start'),
+        period_end: formData.get('period_end')
+      };
+
+      try {
+        const { data, error } = await NZCIMService.saveCarbonData(currentUser.id, recordData);
+        
+        if (error) throw error;
+        
+        showNotification('Record added successfully!', 'success');
+        closeAddRecordModal();
+        await loadDashboardData();
+        
+      } catch (error) {
+        console.error('Error adding record:', error);
+        showNotification('Failed to add record', 'error');
+      }
+    });
+
+    // Logout
+    async function logout() {
+      await supabase.auth.signOut();
+      window.location.href = 'index.html';
+    }
+
+    // LANGUAGE INITIALIZATION
+    document.addEventListener('DOMContentLoaded', function() {
+      updateTranslations();
+      
+      // Add language dropdown handlers
+      document.querySelectorAll('.lang-dropdown a').forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const lang = this.getAttribute('data-lang');
+          if (lang) {
+            changeLanguage(lang);
+            // Update display immediately
+            const langDisplay = document.querySelector('.lang-selector span:nth-child(2)');
+            if (langDisplay) {
+              const langNames = {
+                en: 'English',
+                tr: 'Türkçe', 
+                de: 'Deutsch',
+                es: 'Español',
+                it: 'Italiano'
+              };
+              langDisplay.textContent = langNames[lang];
+            }
+          }
+        });
+      });
+      
+      // Update language selector display
+      const langDisplay = document.querySelector('.lang-selector span:nth-child(2)');
+      if (langDisplay) {
+        const langNames = {
+          en: 'English',
+          tr: 'Türkçe', 
+          de: 'Deutsch',
+          es: 'Español',
+          it: 'Italiano'
+        };
+        langDisplay.textContent = langNames[currentLanguage];
+      }
+    });
+
+    // Show notification (reuse from main page)
+    function showNotification(message, type = 'success') {
+      const notification = document.createElement('div');
+      
+      const colors = {
+        success: '#7a8f2a',
+        error: '#ef4444',
+        info: '#3b82f6',
+        warning: '#f59e0b'
+      };
+      
+      notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: ${colors[type]};
+        color: white;
+        padding: 16px 24px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        z-index: 10000;
+        font-size: 14px;
+        font-weight: 500;
+        max-width: 300px;
+      `;
+      
+      notification.textContent = message;
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        document.body.removeChild(notification);
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
