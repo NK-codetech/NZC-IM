@@ -1,0 +1,7 @@
+/* Footer Layout */
+footer {
+  padding: 40px 60px;
+  background: var(--dark);
+  color: white;
+  text-align: center;
+}

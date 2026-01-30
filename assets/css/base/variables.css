@@ -1,0 +1,8 @@
+/* CSS Variables */
+:root {
+  --green: #7a8f2a;
+  --dark: #111827;
+  --muted: #6b7280;
+  --bg: #ffffff;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,3 +1,9 @@
+/*
+ PASIF SERVIS
+ Bu dosya şu an çalıştırılmaz.
+ Gelecekte backend entegrasyonu için tutulur.
+*/
+
 // Advanced Reporting Service
 export class NZCIMReportingService {
   // Generate comprehensive carbon report

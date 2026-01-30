@@ -1,3 +1,9 @@
+/*
+ PASIF SERVIS
+ Bu dosya şu an çalıştırılmaz.
+ Gelecekte backend entegrasyonu için tutulur.
+*/
+
 // Premium Subscription Service
 export class NZCIMSubscriptionService {
   static async checkSubscriptionStatus(userId) {

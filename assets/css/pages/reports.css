@@ -1,0 +1,42 @@
+/* Reports Page Styles */
+/* Placeholder for reports-specific styles */
+
+.reports-header {
+  padding: 20px 40px;
+  background: var(--bg);
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.reports-content {
+  padding: 40px;
+}
+
+.reports-filters {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.filter-select {
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: white;
+  color: var(--dark);
+  font-size: 14px;
+}
+
+.reports-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 24px;
+}
+
+.report-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border: 1px solid #e5e7eb;
+}

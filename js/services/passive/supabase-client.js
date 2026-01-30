@@ -1,3 +1,9 @@
+/*
+ PASIF SERVIS
+ Bu dosya şu an çalıştırılmaz.
+ Gelecekte backend entegrasyonu için tutulur.
+*/
+
 // Supabase Client Configuration
 import { createClient } from '@supabase/supabase-js'
 

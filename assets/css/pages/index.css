@@ -1,0 +1,160 @@
+/* HERO Section */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 520px;
+  margin-bottom: 0;
+}
+
+.hero-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-image.left {
+  background: url('assets/images/orman.jpeg') center/cover no-repeat;
+  animation: heroZoom 6s infinite alternate ease-in-out;
+}
+
+@keyframes heroZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.08);
+  }
+}
+
+.hero-image.right {
+  background: #000;
+}
+
+.hero-image.right img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.3), rgba(0,0,0,0.7));
+  z-index: 1;
+}
+
+.hero-content {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  color: #fff;
+  padding: 48px;
+  max-width: 520px;
+  transform: translateY(-12px);
+}
+
+.hero-content h1 {
+  font-size: 52px;
+  line-height: 1.06;
+  margin-bottom: 20px;
+  text-shadow: 0 6px 24px rgba(0,0,0,0.6);
+}
+
+.hero-content h1 span { color: var(--green); }
+
+.hero-content p {
+  font-size: 18px;
+  margin-bottom: 28px;
+  opacity: 0.95;
+  text-shadow: 0 4px 16px rgba(0,0,0,0.6);
+}
+
+.hero-content button {
+  padding: 14px 28px;
+  border-radius: 8px;
+  border: none;
+  background: var(--green);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nz-badge {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  z-index: 3;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  padding: 10px 14px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.metrics {
+  position: absolute;
+  right: 30px;
+  bottom: 30px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.metric {
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  padding: 8px 12px;
+  font-size: 13px;
+  border-radius: 6px;
+}
+
+/* CTA BUTTON HOVER ENHANCEMENT */
+.hero-content button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(122,143,42,0.35);
+  background: #6a7f22;
+}
+
+/* Particles */
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  background: var(--green);
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: float 6s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(var(--random-x, 50px)) scale(0.5);
+    opacity: 0;
+  }
+}
